@@ -1,0 +1,38 @@
+# Keep the Docker build context small and free of local secrets.
+# The Dockerfile copies only what it needs; this file stops the rest from being uploaded.
+
+.git
+.github
+.venv
+venv
+.env
+.env.*
+
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.coverage
+coverage.xml
+htmlcov
+.mypy_cache
+.ruff_cache
+
+# Local databases, uploads, release zips
+data
+release
+
+# Not needed at runtime (and the CUAD dataset under eval/ is large)
+eval
+docs
+infra
+
+# Frontend build output and dependencies are rebuilt inside the image
+**/node_modules
+frontend/dist
+frontend/coverage
+
+*.log
+.DS_Store
+.terraform
+*.tfstate
+*.tfstate.*
