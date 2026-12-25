@@ -1,0 +1,43 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration and data (never commit secrets or contracts)
+.env
+data/
+eval/.cache/
+
+# Build output and packaging
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+release/
+
+# Terraform working files and state (state contains the database password)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+# Local Terraform variable values can hold keys
+terraform.tfvars
+*.auto.tfvars
+*.auto.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+.DS_Store
+
+# Local Claude Code helper config (machine-specific paths)
+.claude/launch.json
