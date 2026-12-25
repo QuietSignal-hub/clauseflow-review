@@ -1,0 +1,39 @@
+SUPPLY AGREEMENT
+
+This Supply Agreement ("Agreement") is entered into as of April 15, 2026 between Northfield Components Inc., a Massachusetts corporation ("Buyer"), and Brightline Alloys Corp., an Ohio corporation ("Supplier"). This is a synthetic sample contract on Northfield's own template, created for testing ClauseFlow Review.
+
+1. SCOPE
+1.1 Supplier shall supply the aluminum alloy components described in each Purchase Order issued by Buyer.
+1.2 Each Purchase Order is governed by this Agreement.
+
+2. TERM
+2.1 This Agreement begins on the Effective Date and continues for two (2) years.
+2.2 This Agreement will not renew automatically; any renewal requires the mutual written agreement of the parties.
+
+3. TERMINATION
+3.1 Buyer may terminate this Agreement for convenience at any time upon thirty (30) days' written notice to Supplier.
+3.2 Either party may terminate this Agreement for material breach that is not cured within thirty (30) days after written notice.
+
+4. WARRANTY
+4.1 Supplier warrants that all products will conform to the specifications and be free from defects in material and workmanship for a warranty period of twenty-four (24) months from delivery.
+
+5. INTELLECTUAL PROPERTY
+5.1 All deliverables and work product created by Supplier for Buyer under this Agreement, including all intellectual property rights therein, shall be owned exclusively by Buyer.
+6. LIMITATION OF LIABILITY
+6.1 Except for breaches of confidentiality, infringement of intellectual property rights, or gross negligence, each party's aggregate liability under this Agreement shall not exceed the fees paid or payable in the twelve (12) months preceding the claim.
+
+7. INSURANCE
+7.1 Supplier shall maintain commercial general liability and product liability insurance with limits of not less than $5,000,000 per occurrence.
+
+8. AUDIT
+8.1 Buyer may audit Supplier's books and records relating to this Agreement once per year upon reasonable notice.
+
+9. LATE DELIVERY
+9.1 If Supplier delivers late, Supplier shall pay Buyer liquidated damages equal to 0.5% of the order value per day of delay, not to exceed 10% of the order value.
+
+10. ASSIGNMENT
+10.1 Supplier may not assign this Agreement without Buyer's prior written consent.
+10.2 Buyer may assign this Agreement to any of its affiliates upon written notice to Supplier.
+
+11. GOVERNING LAW
+11.1 This Agreement is governed by the laws of the Commonwealth of Massachusetts.

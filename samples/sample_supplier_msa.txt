@@ -1,0 +1,40 @@
+MASTER SUPPLY AGREEMENT
+
+This Master Supply Agreement ("Agreement") is entered into as of March 1, 2026 between Northfield Components Inc., a Massachusetts corporation ("Buyer"), and Apex Precision Castings LLC, a Delaware limited liability company ("Supplier"). This is a synthetic sample contract created for testing ClauseFlow Review.
+
+1. DEFINITIONS
+1.1 "Products" means the precision cast components described in each Purchase Order.
+1.2 "Purchase Order" means a written order for Products issued by Buyer under this Agreement.
+
+2. SUPPLY OF PRODUCTS
+2.1 Supplier shall manufacture and deliver the Products in accordance with the specifications attached to each Purchase Order.
+2.2 Delivery shall be FCA Supplier's facility unless otherwise stated in the Purchase Order.
+
+3. PRICING AND PAYMENT
+3.1 Prices are set out in Schedule A and are fixed for the Initial Term.
+3.2 Buyer shall pay undisputed invoices within sixty (60) days of receipt.
+
+4. TERM AND RENEWAL
+4.1 This Agreement begins on the Effective Date and continues for an initial term of three (3) years (the "Initial Term").
+4.2 This Agreement shall automatically renew for successive two (2) year terms unless either party gives written notice of non-renewal at least fifteen (15) days before the end of the then-current term.
+5. WARRANTY
+5.1 Supplier warrants that the Products will conform to the specifications and be free from defects in material and workmanship for six (6) months from delivery.
+
+6. GOVERNING LAW
+6.1 This Agreement is governed by the laws of the State of Delaware, without regard to its conflict of laws principles.
+
+7. INSURANCE
+7.1 Supplier shall maintain commercial general liability insurance with limits of not less than One Million Dollars ($1,000,000) per occurrence.
+
+8. INDEMNIFICATION
+8.1 Supplier shall indemnify Buyer against third-party claims arising from Supplier's breach of this Agreement.
+
+9. LIMITATION OF LIABILITY
+9.1 IN NO EVENT SHALL SUPPLIER'S AGGREGATE LIABILITY ARISING OUT OF OR RELATED TO THIS AGREEMENT EXCEED THE FEES PAID BY BUYER TO SUPPLIER IN THE THREE (3) MONTHS PRECEDING THE EVENT GIVING RISE TO THE CLAIM.
+9.2 NEITHER PARTY SHALL BE LIABLE FOR ANY INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES.
+
+10. ASSIGNMENT
+10.1 Supplier may assign this Agreement to any affiliate or successor without Buyer's consent.
+
+11. GENERAL
+11.1 This Agreement is the entire agreement between the parties regarding its subject matter.

@@ -1,0 +1,14 @@
+{
+  "C1": {
+    "extract": {
+      "found": true,
+      "source_text": "IN NO EVENT SHALL SUPPLIER'S AGGREGATE LIABILITY ARISING OUT OF OR RELATED TO THIS AGREEMENT EXCEED THE FEES PAID BY BUYER TO SUPPLIER IN THE THREE (3) MONTHS PRECEDING THE EVENT GIVING RISE TO THE CLAIM.",
+      "confidence": 0.92
+    },
+    "classify": {
+      "deviation_level": "D3",
+      "rationale": "[Fake provider, canned answer] Supplier's liability is capped at 3 months' fees, below the 6-month red-flag threshold in the playbook.",
+      "negotiation_point": "Request a mutual cap equal to 12 months' fees, with carve-outs for confidentiality, IP infringement, and gross negligence."
+    }
+  }
+}

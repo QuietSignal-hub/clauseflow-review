@@ -1,0 +1,54 @@
+# Copy to terraform.tfvars and edit:   cp terraform.tfvars.example terraform.tfvars
+# terraform.tfvars is git-ignored. Never commit keys.
+
+# Subscription: set here, or `export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)`.
+# subscription_id = "00000000-0000-0000-0000-000000000000"
+
+location    = "eastus"
+name_prefix = "clauseflow"
+environment = "demo"
+
+# If PostgreSQL is not offered to your subscription in `location`, pick another region for it.
+# postgres_location = "eastus2"
+
+# ---------- Cost control ----------
+budget_amount      = 30
+budget_alert_email = "you@example.com"
+
+# ---------- Review engine ----------
+# "baseline" runs the rules engine: no AI, no extra cost. Switch once a provider is set up.
+llm_provider = "baseline"
+llm_effort   = "medium"
+
+# Claude on Amazon Bedrock (llm_provider = "bedrock"). Use an IAM user that can only invoke Bedrock models.
+# aws_region            = "us-east-1"
+# bedrock_model_id      = "anthropic.claude-opus-5-5"
+# aws_access_key_id     = "AKIA..."
+# aws_secret_access_key = "..."
+
+# Claude on Microsoft Foundry (llm_provider = "foundry").
+# foundry_resource = "my-foundry-resource"
+# foundry_api_key  = "..."
+
+# Azure OpenAI (llm_provider = "azure_openai"). Requires approved Azure OpenAI access.
+# enable_azure_openai     = true
+# azure_openai_model_name = "gpt-4.1-mini"
+
+# OCR for scanned PDFs (free F0 tier: one per subscription).
+# enable_document_intelligence = true
+
+# ---------- Sign-in ----------
+# Microsoft Entra ID instead of demo users. Needs permission to register apps in your tenant.
+# enable_entra_auth = true
+# entra_role_assignments = {
+#   Reviewer = ["<your user object ID>"]
+#   Counsel  = ["<another user object ID>"]
+# }
+
+# ---------- CI/CD ----------
+# Lets GitHub Actions deploy with OIDC (no stored passwords).
+# enable_github_oidc = true
+# github_repository  = "your-github-user/clauseflow-review"
+
+# ---------- Power BI / psql from your machine ----------
+# allowed_client_ips = ["203.0.113.10"]
