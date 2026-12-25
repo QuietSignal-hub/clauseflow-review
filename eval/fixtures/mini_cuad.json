@@ -1,0 +1,47 @@
+{
+  "version": "mini-fixture",
+  "data": [
+    {
+      "title": "ALPHA COMPONENTS SUPPLY AGREEMENT",
+      "paragraphs": [
+        {
+          "context": "SUPPLY AGREEMENT\n\n1. Supplier shall deliver the products listed in each order.\n\n2. LIMITATION OF LIABILITY. In no event shall either party's aggregate liability exceed the fees paid in the twelve (12) months preceding the claim.\n\n3. GOVERNING LAW. This Agreement is governed by the laws of the State of Delaware.\n\n4. INSURANCE. Supplier shall maintain general liability insurance of at least $2,000,000 per occurrence.\n",
+          "qas": [
+            {"id": "ALPHA COMPONENTS SUPPLY AGREEMENT__Cap On Liability", "question": "Highlight the parts (if any) of this contract related to \"Cap On Liability\" that should be reviewed by a lawyer.", "is_impossible": false,
+             "answers": [{"text": "In no event shall either party's aggregate liability exceed the fees paid in the twelve (12) months preceding the claim.", "answer_start": 100}]},
+            {"id": "ALPHA COMPONENTS SUPPLY AGREEMENT__Governing Law", "question": "Highlight the parts (if any) of this contract related to \"Governing Law\" that should be reviewed by a lawyer.", "is_impossible": false,
+             "answers": [{"text": "This Agreement is governed by the laws of the State of Delaware.", "answer_start": 240}]},
+            {"id": "ALPHA COMPONENTS SUPPLY AGREEMENT__Insurance", "question": "Highlight the parts (if any) of this contract related to \"Insurance\" that should be reviewed by a lawyer.", "is_impossible": false,
+             "answers": [{"text": "Supplier shall maintain general liability insurance of at least $2,000,000 per occurrence.", "answer_start": 320}]},
+            {"id": "ALPHA COMPONENTS SUPPLY AGREEMENT__Audit Rights", "question": "Highlight the parts (if any) of this contract related to \"Audit Rights\" that should be reviewed by a lawyer.", "is_impossible": true, "answers": []}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "BETA LOGISTICS SERVICES AGREEMENT",
+      "paragraphs": [
+        {
+          "context": "SERVICES AGREEMENT\n\n1. TERM. This Agreement shall automatically renew for successive one (1) year terms unless either party gives notice at least sixty (60) days before expiry.\n\n2. TERMINATION. Customer may terminate this Agreement for convenience upon thirty (30) days' notice.\n\n3. Supplier shall keep accurate books and records.\n",
+          "qas": [
+            {"id": "BETA LOGISTICS SERVICES AGREEMENT__Renewal Term_0", "question": "Highlight the parts (if any) of this contract related to \"Renewal Term\" that should be reviewed by a lawyer.", "is_impossible": false,
+             "answers": [{"text": "This Agreement shall automatically renew for successive one (1) year terms unless either party gives notice at least sixty (60) days before expiry.", "answer_start": 30}]},
+            {"id": "BETA LOGISTICS SERVICES AGREEMENT__Termination For Convenience_0", "question": "Highlight the parts (if any) of this contract related to \"Termination For Convenience\" that should be reviewed by a lawyer.", "is_impossible": false,
+             "answers": [{"text": "Customer may terminate this Agreement for convenience upon thirty (30) days' notice.", "answer_start": 190}]}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GAMMA SOFTWARE LICENSE",
+      "paragraphs": [
+        {
+          "context": "LICENSE\n\nLicensor grants Licensee a non-exclusive right to use the software for internal purposes. Fees are due annually in advance.\n",
+          "qas": [
+            {"id": "GAMMA SOFTWARE LICENSE__Cap On Liability", "question": "Highlight the parts (if any) of this contract related to \"Cap On Liability\" that should be reviewed by a lawyer.", "is_impossible": true, "answers": []}
+          ]
+        }
+      ]
+    }
+  ]
+}
