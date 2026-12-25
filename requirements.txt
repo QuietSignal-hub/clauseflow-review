@@ -1,0 +1,22 @@
+# Runtime dependencies (installed in the Docker image). Pinned for reproducible builds.
+# Web API
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.33
+pydantic==2.14.3
+pydantic-settings==2.16.2
+# Database
+SQLAlchemy==2.1.9
+alembic==1.20.1
+psycopg[binary]==3.3.9
+# Documents and reports
+pypdf==7.0.0
+fpdf2==2.9.0
+PyYAML==6.0.3
+# AI providers: Claude via the Anthropic SDK (Bedrock extra pulls in boto3); httpx for Azure REST calls
+anthropic[bedrock]==2.12.0
+httpx==0.28.1
+# Sign-in and Azure
+PyJWT[crypto]==2.15.1
+azure-identity==1.27.0
+azure-storage-blob==12.31.1

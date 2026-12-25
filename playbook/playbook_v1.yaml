@@ -1,0 +1,162 @@
+# ClauseFlow Review — Clause Playbook v1.0 (Northfield Components, buy-side)
+#
+# The playbook is the core business artifact (project document, Section 8). It is
+# data, not code: the app seeds it into the database as version 1.0 on first start,
+# and Senior Counsel publishes later versions from the Playbook screen. Every review
+# records which version it used.
+#
+# Field guide
+#   code / name      Stable identifier and display name.
+#   weight (1-5)     Business impact. Drives the risk score.
+#   cuad_categories  CUAD label names used to measure extraction accuracy (eval/).
+#   definition       Tells the AI what to look for.
+#   keywords         The cheap "locate" step: ranks contract passages before any AI call.
+#                    Multi-word phrases count double. No keyword hit = clause reported missing.
+#   preferred / fallback / red_flag
+#                    The positions the classifier compares the clause against.
+#   when_missing     "flag" (default): a missing clause is a deviation (DM).
+#                    "compliant": absence IS the preferred position (e.g. no liquidated damages).
+
+version: "1.0"
+clauses:
+  - code: C1
+    name: Limitation of liability
+    weight: 5
+    cuad_categories: ["Cap On Liability", "Uncapped Liability"]
+    definition: >
+      A clause that caps or limits the amount either party can be liable for under the
+      agreement (for example "aggregate liability shall not exceed the fees paid in the
+      prior 12 months"), or that states a party's liability is unlimited.
+    keywords: ["limitation of liability", "aggregate liability", "total liability", "in no event",
+               "shall not exceed", "cap on liability", "unlimited liability", "liable",
+               "consequential damages"]
+    preferred: >
+      Mutual cap at 12 months' fees, with carve-outs for confidentiality, IP infringement,
+      and gross negligence.
+    fallback: Cap at total contract value.
+    red_flag: Northfield's liability is uncapped, or the supplier's cap is below 6 months' fees.
+    when_missing: flag
+
+  - code: C2
+    name: Termination for convenience
+    weight: 4
+    cuad_categories: ["Termination For Convenience"]
+    definition: >
+      A right to end the agreement without cause (for convenience, for any reason, or
+      without reason) by giving notice, as opposed to termination for breach.
+    keywords: ["termination for convenience", "for convenience", "without cause", "for any reason",
+               "terminate this agreement", "may terminate"]
+    preferred: Northfield may terminate on 30 days' notice.
+    fallback: Northfield may terminate on 60-90 days' notice.
+    red_flag: Northfield has no termination-for-convenience right, or only the supplier does.
+    when_missing: flag
+
+  - code: C3
+    name: Auto-renewal
+    weight: 4
+    cuad_categories: ["Renewal Term", "Notice Period To Terminate Renewal"]
+    definition: >
+      How the agreement renews after its initial term: automatic (evergreen) renewal,
+      the length of each renewal term, and the notice needed to stop a renewal.
+    keywords: ["automatically renew", "renew automatically", "auto-renew", "renewal term",
+               "successive", "non-renewal", "renewal", "renew", "evergreen"]
+    preferred: No auto-renewal; renewal only by mutual written agreement.
+    fallback: Auto-renews for 1 year with 60 or more days' non-renewal notice.
+    red_flag: Auto-renews for more than 1 year, or the non-renewal notice window is under 30 days.
+    when_missing: flag
+
+  - code: C4
+    name: Governing law
+    weight: 2
+    cuad_categories: ["Governing Law"]
+    definition: >
+      The jurisdiction whose law governs the interpretation and enforcement of the agreement.
+    keywords: ["governing law", "governed by", "laws of the state", "laws of the commonwealth",
+               "construed in accordance"]
+    preferred: Massachusetts law.
+    fallback: Any US state.
+    red_flag: Non-US governing law.
+    when_missing: flag
+
+  - code: C5
+    name: IP ownership
+    weight: 5
+    cuad_categories: ["Ip Ownership Assignment"]
+    definition: >
+      Who owns intellectual property in deliverables, work product, or inventions created
+      under the agreement, including assignments of rights and licenses back.
+    keywords: ["intellectual property", "work product", "work made for hire", "deliverables",
+               "right, title and interest", "ownership", "proprietary rights", "license"]
+    preferred: Deliverables created for Northfield are owned by Northfield.
+    fallback: Northfield receives a perpetual, royalty-free license.
+    red_flag: Supplier owns deliverables with no license to Northfield.
+    when_missing: flag
+
+  - code: C6
+    name: Warranty
+    weight: 3
+    cuad_categories: ["Warranty Duration"]
+    definition: >
+      The supplier's warranty that products or services conform and are free from defects,
+      and how long that warranty lasts; or a disclaimer of warranties.
+    keywords: ["warranty period", "free from defects", "defects in material", "warrants",
+               "warranty", "as is", "disclaims"]
+    preferred: Warranty of 24 months or more.
+    fallback: Warranty of 12-24 months.
+    red_flag: Warranty under 12 months, or warranty disclaimed entirely.
+    when_missing: flag
+
+  - code: C7
+    name: Assignment and change of control
+    weight: 3
+    cuad_categories: ["Anti-Assignment", "Change Of Control"]
+    definition: >
+      Whether either party may assign or transfer the agreement (including on a change of
+      control) and whether the other party's consent is required.
+    keywords: ["change of control", "transfer this agreement", "assignment", "assign", "delegate"]
+    preferred: >
+      Supplier may not assign without Northfield's consent; Northfield may assign to affiliates.
+    fallback: Mutual consent requirement.
+    red_flag: Supplier may assign freely, or Northfield cannot assign at all.
+    when_missing: flag
+
+  - code: C8
+    name: Audit rights
+    weight: 3
+    cuad_categories: ["Audit Rights"]
+    definition: >
+      A right to audit, inspect, or examine the other party's books, records, or facilities
+      to verify compliance with the agreement.
+    keywords: ["audit", "books and records", "records relating", "inspect", "examine"]
+    preferred: Northfield may audit supplier records annually on reasonable notice.
+    fallback: Audit limited to once per year with 30 days' notice.
+    red_flag: No audit right.
+    when_missing: flag
+
+  - code: C9
+    name: Insurance
+    weight: 3
+    cuad_categories: ["Insurance"]
+    definition: >
+      The supplier's obligation to carry insurance (general liability, product liability,
+      and similar) and the minimum coverage amounts.
+    keywords: ["general liability", "product liability", "per occurrence", "certificate of insurance",
+               "insurance", "insured", "coverage"]
+    preferred: Supplier carries general and product liability insurance of $5M or more.
+    fallback: Coverage of $2M-$5M.
+    red_flag: No insurance obligation, or coverage under $2M.
+    when_missing: flag
+
+  - code: C10
+    name: Liquidated damages
+    weight: 4
+    cuad_categories: ["Liquidated Damages"]
+    definition: >
+      A pre-agreed amount of damages (or a formula) payable on a specified breach such as late
+      delivery or early termination, and which party pays it.
+    keywords: ["liquidated damages", "as liquidated", "late delivery", "service credits", "penalty"]
+    preferred: No liquidated damages payable by Northfield.
+    fallback: Liquidated damages that are capped and mutual.
+    red_flag: Northfield pays uncapped or one-sided liquidated damages.
+    # No liquidated-damages clause means Northfield pays none: that IS the preferred position.
+    when_missing: compliant

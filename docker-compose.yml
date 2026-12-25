@@ -1,0 +1,70 @@
+# Production-like local stack: PostgreSQL + the ClauseFlow Review container.
+#
+#   docker compose up --build        then open http://localhost:8000
+#   docker compose down              (add -v to also delete the database and uploads)
+#
+# Review engine: the rules baseline runs by default (no AI, no cloud account needed).
+# To use Claude on Amazon Bedrock:
+#   LLM_PROVIDER=bedrock docker compose up --build
+# and give the container AWS credentials, either by exporting AWS_ACCESS_KEY_ID /
+# AWS_SECRET_ACCESS_KEY (/ AWS_SESSION_TOKEN) in your shell, or by uncommenting the
+# ~/.aws mount below.
+
+name: clauseflow
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: clauseflow
+      POSTGRES_PASSWORD: clauseflow # local development only
+      POSTGRES_DB: clauseflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clauseflow -d clauseflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # Uncomment to connect Power BI Desktop, DBeaver or psql from your machine.
+    # ports:
+    #   - "5432:5432"
+
+  app:
+    build: .
+    image: clauseflow-review:local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: prod
+      DATABASE_URL: postgresql+psycopg://clauseflow:clauseflow@db:5432/clauseflow
+      AUTO_MIGRATE: "true"
+      AUTH_MODE: demo
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_DIR: /app/data/uploads
+      LLM_PROVIDER: ${LLM_PROVIDER:-baseline}
+      # Entries without a value are passed through from your shell (or .env) when set,
+      # and left unset otherwise, so the app's own defaults apply.
+      LLM_EFFORT:
+      AWS_REGION:
+      BEDROCK_MODEL_ID:
+      BEDROCK_FALLBACK_MODEL_ID:
+      AWS_PROFILE:
+      AWS_ACCESS_KEY_ID:
+      AWS_SECRET_ACCESS_KEY:
+      AWS_SESSION_TOKEN:
+    volumes:
+      - uploads:/app/data/uploads
+      # Reuse your AWS CLI login (read-only). The container runs as uid 10001 with HOME=/app,
+      # so the files in ~/.aws must be readable by that user (for example chmod o+r ~/.aws/*),
+      # and set AWS_PROFILE if you don't use the default profile.
+      # - ${HOME}/.aws:/app/.aws:ro
+
+volumes:
+  pgdata:
+  uploads:

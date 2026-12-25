@@ -1,0 +1,4 @@
+# Development and CI: runtime dependencies plus the test tools.
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
